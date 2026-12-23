@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SUL CLOUD STORAGE</title>
+
+<style>
+body {
+  margin: 0;
+  background: #071426;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+
+header {
+  background: #102b49;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+h1 {
+  color: #55d6d0;
+}
+
+.kartu {
+  background: #142b47;
+  padding: 20px;
+  margin-top: 20px;
+  border-radius: 12px;
+}
+
+button {
+  background: #168b91;
+  color: white;
+  border: 0;
+  padding: 14px;
+  border-radius: 8px;
+  width: 100%;
+  font-size: 16px;
+}
+
+input {
+  margin-top: 20px;
+}
+
+#daftar {
+  line-height: 2;
+  overflow-wrap: anywhere;
+}
+
+a {
+  color: #55d6d0;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>SUL CLOUD STORAGE</h1>
+<p>Pusat penyimpanan file pribadi</p>
+</header>
+
+<div class="kartu">
+<h2>Kapasitas Target</h2>
+<h1>2 TB</h1>
+<p>Kebijakan penyimpanan: LONG</p>
+<p>Status: Menunggu integrasi cloud</p>
+</div>
+
+<div class="kartu">
+<h2>Upload File</h2>
+<p>Pilih video, foto, atau dokumen dari HP.</p>
+
+<input
+type="file"
+id="file"
+multiple
+accept="video/*,image/*,.pdf"
+>
+
+<div id="daftar">
+Belum ada file dipilih.
+</div>
+</div>
+
+<div class="kartu">
+<a href="index.html">
+← Kembali ke Dashboard
+</a>
+</div>
+
+<script>
+const input = document.getElementById("file");
+const daftar = document.getElementById("daftar");
+
+input.addEventListener("change", function() {
+  daftar.innerHTML = "";
+
+  Array.from(input.files).forEach(file => {
+    const item = document.createElement("p");
+
+    item.textContent =
+      file.name + " (" +
+      (file.size / 1024 / 1024).toFixed(2) +
+      " MB)";
+
+    daftar.appendChild(item);
+  });
+});
+</script>
+
+</body>
+</html>
